@@ -107,10 +107,10 @@ flowchart LR
 - 公开 H5、二维码、脱敏 PDF 与附件权限；
 - Android 原生客户端；
 - 账号角色、报价权限、分享追溯、删除管理与恢复。
+- Docker Compose 部署、持久化卷、健康检查与管理员初始化。
 
 **近期计划**
 
-- Docker Compose 一键部署；
 - 更完整的自动化测试与 GitHub Actions；
 - 合成演示数据脚本；
 - API 文档与 OpenAPI 描述；
@@ -128,7 +128,22 @@ flowchart LR
 
 ## 快速开始
 
-### 1. 后端
+### 1. Docker Compose（推荐）
+
+需要 Docker Engine 24+ 与 Compose v2。
+
+```bash
+cp .env.example .env
+# 编辑 .env：设置 BIDMART_SECRET、BIDMART_BASE_URL、
+# BIDMART_ADMIN_PHONE、BIDMART_ADMIN_PASSWORD
+docker compose up -d --build
+docker compose run --rm bidmart python bootstrap_admin.py
+```
+
+默认只在本机 `127.0.0.1:8000` 暴露服务；正式环境由 Nginx/Caddy 提供 HTTPS。  
+数据、附件和应用密钥保存在命名卷 `bidmart-data` 的 `/data`；升级、反向代理、备份与 OCR 可选依赖说明见 [docs/deployment.md](docs/deployment.md)。
+
+### 2. 后端
 
 要求 Python 3.10+（推荐 3.11+）。
 
@@ -163,7 +178,7 @@ gunicorn -w 2 -b 127.0.0.1:8000 app:app
 
 Web 静态文件默认位于 `../web`，由 Flask 同源提供。本地开发也可运行 `python app.py`，访问 `http://127.0.0.1:8000`。
 
-### 2. Android
+### 3. Android
 
 要求 JDK 17、Android SDK 36、Gradle 8.11.x。
 
@@ -189,6 +204,8 @@ gradle -PbidmartApiBaseUrl=https://bid.example.com assembleDebug
 | `BIDMART_ADMIN_PASSWORD` | 无 | 首次管理员密码，至少 8 位 |
 | `BIDMART_ADMIN_NAME` | `Byang` | 首次管理员显示名 |
 | `bidmartApiBaseUrl` | `https://bid.example.com` | Android 构建时的 API 地址 |
+| `BIDMART_BIND` | `127.0.0.1` | Compose 宿主监听地址 |
+| `BIDMART_PORT` | `8000` | Compose 宿主端口 |
 
 更多说明见 [docs/configuration.md](docs/configuration.md) 和 [docs/deployment.md](docs/deployment.md)。
 

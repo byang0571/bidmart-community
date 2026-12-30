@@ -1,0 +1,25 @@
+services:
+  bidmart:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: bidmart-community:0.1.0
+    restart: unless-stopped
+    init: true
+    ports:
+      - "${BIDMART_BIND:-127.0.0.1}:${BIDMART_PORT:-8000}:8000"
+    environment:
+      BIDMART_DATA: /data
+      BIDMART_DB: /data/bidmart.db
+      BIDMART_UPLOADS: /data/uploads
+      BIDMART_WEB: /srv/bidmart/web
+      BIDMART_BASE_URL: ${BIDMART_BASE_URL:-https://bid.example.com}
+      BIDMART_SECRET: ${BIDMART_SECRET:?set BIDMART_SECRET in .env}
+      BIDMART_ADMIN_PHONE: ${BIDMART_ADMIN_PHONE:-}
+      BIDMART_ADMIN_PASSWORD: ${BIDMART_ADMIN_PASSWORD:-}
+      BIDMART_ADMIN_NAME: ${BIDMART_ADMIN_NAME:-Byang}
+    volumes:
+      - bidmart-data:/data
+
+volumes:
+  bidmart-data:
