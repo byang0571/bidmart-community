@@ -1,0 +1,50 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+secret.key
+signing.properties
+local.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+
+# Runtime data and user uploads
+app/data/
+data/
+log/
+logs/
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+uploads/
+app/secret.key
+
+# Build output and caches
+dist/
+build/
+out/
+app/__pycache__/
+__pycache__/
+*.pyc
+.gradle/
+.kotlin/
+android/BidMartNative/build/
+android/BidMartNative/app/build/
+android/BidMartNative/.gradle/
+android/BidMartNative/.kotlin/
+
+# IDE and local artifacts
+.idea/
+.vscode/
+*.iml
+*.log
+*.tmp
+*.bak
+web-live-check/
+screenshots/
+previews/

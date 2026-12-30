@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BidMart · GPU 供需信息</title>
+  <meta name="description" content="GPU Computing Server-BidMart · GPU 服务器与加速卡供需信息">
+  <meta name="theme-color" content="#0d1726">
+  <link rel="icon" type="image/png" href="/static/icon-192.png">
+<link rel="stylesheet" href="/static/app.css?v=0.1.0">
+  <style>
+    body { background: #edf0ec; }
+    .share-top { background: #0c1625; color: #eaf2f8; }
+    .share-topin { max-width: 920px; margin: 0 auto; padding: 0 18px; height: 58px; display: flex; align-items: center; gap: 10px; }
+    .share-topin .brandmark { width: 28px; height: 28px; border-radius: 8px; background: var(--lime); color: #0c1625; display: grid; place-items: center; font: 900 18px var(--num); }
+    .share-topin .bn { font-size: 18px; font-weight: 800; letter-spacing: -.3px; }
+    .share-topin .bw { margin-left: auto; color: #93a8bc; font-size: 10px; text-align: right; line-height: 1.6; }
+    .share-topin .bw b { color: #c7d9e7; font-weight: 500; }
+    .share-shell { max-width: 920px; margin: 0 auto; padding: 18px 18px 50px; }
+    .share-card { background: #fff; border: 1px solid var(--line); border-radius: 15px; padding: 18px 20px 18px; box-shadow: 0 8px 30px rgba(15,30,25,.04); }
+    .share-kicker { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid #e7ede7; }
+    .share-kicker-main { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+    .share-type { display: inline-flex; align-items: center; justify-content: center; height: 26px; padding: 0 10px; border-radius: 7px; font-size: 12px; font-weight: 750; line-height: 1; white-space: nowrap; }
+    .share-code { display: inline-flex; align-items: center; height: 25px; padding: 0 8px; border: 1px solid #e0e8e1; border-radius: 6px; background: #f6f9f6; color: #566a7c; font: 600 10.5px var(--mono); letter-spacing: .04em; white-space: nowrap; }
+    .share-status { display: inline-flex; align-items: center; gap: 5px; color: #56741d; font-size: 11px; font-weight: 650; white-space: nowrap; }
+    .share-status i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #84b62d; box-shadow: 0 0 0 3px rgba(132,182,45,.12); }
+    .share-tools { display: flex; gap: 7px; flex-wrap: nowrap; justify-content: flex-end; flex: none; }
+    .share-tools .btn { height: 34px; padding: 0 13px; border-radius: 9px; font-size: 11px; font-weight: 650; white-space: nowrap; }
+    .share-title-line { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .share-card h1 { margin: 0; font-size: 38px; line-height: 1.15; letter-spacing: -.8px; font-weight: 800; color: #132636; }
+    .share-qty { display: inline-flex; align-items: center; min-height: 27px; padding: 0 10px; border-radius: 99px; background: #f2f6ef; border: 1px solid #e1e9df; color: #53697a; font-size: 13px; font-weight: 650; white-space: nowrap; }
+    .share-sub { margin-top: 5px; font-size: 11.5px; color: var(--muted); }
+    .share-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .share-tags .badge { height: 25px; padding: 0 9px; border-radius: 7px; font-size: 10.5px; font-weight: 650; }
+    .share-tags .supply-chip { min-height: 25px; padding: 4px 9px; border-radius: 7px; font-size: 10.5px; }
+    .share-tags .supply-chip .supply-cycle { max-width: none; font-size: 10.5px; }
+    .share-amounts { margin-top: 15px; grid-template-columns: 1.3fr 1fr .8fr; }
+    .share-amounts .deal-label { font-size: 10px; }
+    .share-amounts .deal-money { font-size: 25px; }
+    .share-amounts .deal-cell { padding: 12px 14px 12px; }
+    .share-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; margin-top: 12px; }
+    .share-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .share-meta .k { font-size: 9px; color: var(--subtle); }
+    .share-meta .v { font-size: 11.5px; font-weight: 600; color: #33485b; margin-top: 1px; }
+    .share-meta .v.pending { color: var(--amber); }
+    .hidden-note { margin-top: 9px; padding: 7px 9px; border: 1px solid #edf0ec; background: #f8faf8; border-radius: 7px; font-size: 9.5px; color: #8997a1; line-height: 1.6; }
+    .share-attach { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border: 1px solid #e3eae4; border-radius: 9px; background: #fbfcfb; margin-top: 7px; }
+    .share-attach .ico { width: 31px; height: 31px; border-radius: 6px; background: #eaf0f9; color: #416893; display: grid; place-items: center; font: 700 8px var(--num); flex: none; }
+    .share-attach .fn { font-size: 11px; font-weight: 650; color: #34495c; }
+    .share-attach .fs { font-size: 9px; color: var(--subtle); margin-top: 2px; }
+    .share-attach .act { margin-left: auto; display: flex; gap: 5px; }
+    .share-noatt { padding: 15px; border: 1px dashed #d8e2da; border-radius: 9px; font-size: 10px; color: #87959f; text-align: center; }
+    .share-foot { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; color: #8c9aa4; font-size: 9.5px; }
+    .share-error { margin-top: 60px; text-align: center; padding: 60px 20px; background: #fff; border: 1px solid var(--line); border-radius: 15px; color: var(--muted); }
+    .share-error b { display: block; font-size: 23px; color: #2d4255; margin-bottom: 7px; }
+    .share-pop { background: #eaf3d5; border: 1px solid #cee09e; color: #436415; }
+    .share-wm-banner { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; margin: -2px 0 14px; padding: 8px 10px; border: 1px solid #d2e2ee; border-left: 4px solid #427ba6; border-radius: 8px; background: #f3f9fd; color: #3e607b; font-size: 10.5px; line-height: 1.55; }
+    .share-wm-banner b { color: #1f4f78; font-size: 10.5px; letter-spacing: .03em; }
+    .share-wm-banner em { margin-left: auto; color: #7a8fa2; font-size: 9px; font-style: normal; }
+    .share-watermark { position: fixed; inset: -18%; z-index: 90; display: grid; grid-template-columns: repeat(4, 1fr); gap: 58px 28px; transform: rotate(-24deg); pointer-events: none; user-select: none; opacity: .115; color: #183e5a; font: 700 12px var(--mono); line-height: 1.7; text-align: center; letter-spacing: .03em; mix-blend-mode: multiply; }
+    .share-watermark span { white-space: nowrap; }
+    @media print {
+      .share-watermark { position: fixed; display: grid !important; opacity: .16 !important; }
+      .share-tools { display: none !important; }
+    }
+    @media (max-width: 780px) {
+      .share-shell { padding: 12px 12px 35px; }
+      .share-card { padding: 15px 14px; border-radius: 13px; }
+      .share-kicker { align-items: flex-start; gap: 10px; padding-bottom: 12px; }
+      .share-tools { width: 100%; justify-content: flex-start; }
+      .share-tools .btn { flex: 1; justify-content: center; }
+      .share-title-line { margin-top: 14px; gap: 8px; }
+      .share-card h1 { font-size: 30px; line-height: 1.2; }
+      .share-qty { font-size: 12px; }
+      .share-tags { gap: 5px; margin-top: 10px; }
+      .share-amounts { grid-template-columns: 1fr 1fr; }
+      .share-amounts .deal-cell:nth-child(2) { border-right: 0; }
+      .share-amounts .deal-cell:nth-child(1), .share-amounts .deal-cell:nth-child(2) { border-bottom: 1px solid rgba(255,255,255,.09); }
+      .share-meta { grid-template-columns: 1fr 1fr; }
+      .share-topin .bw { display: none; }
+      .share-attach .act { flex-direction: column; }
+      .share-attach .act .btn { height: 25px; }
+    }
+    /* v1.3.23: readable H5 scale aligned with the desktop workspace. */
+    .share-topin { max-width: 1120px; height: 68px; padding: 0 24px; gap: 12px; }
+    .share-topin .brandmark { width: 34px; height: 34px; border-radius: 10px; font-size: 22px; }
+    .share-topin .bn { font-size: 21px; }
+    .share-tagline { font-size: 11px; letter-spacing: .08em; color: #8fa8be; white-space: nowrap; }
+    .share-topin .bw { font-size: 11px; }
+    .share-shell { max-width: 1120px; padding: 26px 24px 60px; }
+    .share-card { padding: 26px 30px; border-radius: 18px; box-shadow: 0 12px 40px rgba(15,30,25,.06); }
+    .share-wm-banner { gap: 6px 12px; margin: 0 0 18px; padding: 10px 13px; border-radius: 10px; font-size: 12.5px; line-height: 1.65; }
+    .share-wm-banner b { font-size: 12.5px; }
+    .share-wm-banner em { font-size: 11px; }
+    .share-kicker { padding-bottom: 18px; gap: 14px; }
+    .share-type { height: 32px; padding: 0 13px; border-radius: 8px; font-size: 14px; }
+    .share-code { height: 30px; padding: 0 10px; font: 600 12px var(--mono); }
+    .share-status { gap: 6px; font-size: 13px; }
+    .share-status i { width: 7px; height: 7px; }
+    .share-tools { gap: 8px; }
+    .share-tools .btn { height: 40px; padding: 0 16px; border-radius: 10px; font-size: 13px; }
+    .share-title-line { margin-top: 20px; gap: 12px; }
+    .share-card h1 { font-size: 46px; line-height: 1.18; letter-spacing: -1px; }
+    .share-qty { min-height: 32px; padding: 0 12px; font-size: 14px; }
+    .share-sub { margin-top: 8px; font-size: 13.5px; line-height: 1.6; }
+    .share-tags { margin-top: 14px; gap: 7px; }
+    .share-tags .badge { height: 30px; padding: 0 11px; border-radius: 8px; font-size: 13px; }
+    .share-tags .supply-chip { min-height: 30px; padding: 4px 11px; border-radius: 8px; font-size: 13px; }
+    .share-tags .supply-chip .supply-cycle { max-width: none; font-size: 13px; }
+    .share-amounts { margin-top: 18px; }
+    .share-amounts .deal-label { font-size: 13px; }
+    .share-amounts .deal-money { font-size: 33px; }
+    .share-amounts .deal-sub { font-size: 11.5px; }
+    .share-amounts .deal-cell { padding: 16px 18px; }
+    .hidden-note { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 12px; line-height: 1.65; }
+    .share-grid { gap: 14px; margin-top: 15px; }
+    .share-card .panel { padding: 20px 22px; border-radius: 15px; }
+    .share-card .panel-title { margin-bottom: 16px; gap: 8px; font-size: 18px; }
+    .share-card .panel-title .meta { font-size: 12.5px; }
+    .share-meta { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 18px; }
+    .share-meta .k { font-size: 12px; }
+    .share-meta .v { margin-top: 3px; font-size: 14.5px; line-height: 1.55; }
+    .share-card .reqrow { gap: 6px; margin-top: 12px; }
+    .share-card .req { height: 30px; padding: 0 10px; font-size: 12.5px; }
+    .share-card .flowstep { grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; padding: 9px 0; }
+    .share-card .flowstep .dot { width: 28px; height: 28px; font-size: 11px; }
+    .share-card .flowstep:not(:last-child)::after { left: 13.5px; top: 37px; }
+    .share-card .flowstep .name { font-size: 15px; line-height: 1.75; }
+    .share-card .schedule-title { font-size: 13px; }
+    .share-card .schedule-date b { font-size: 16px; }
+    .share-card .schedule-date .sd-year { font-size: 11px; }
+    .share-card .schedule-date .sd-weekday { font-size: 11.5px; }
+    .share-card .schedule-note, .share-card .schedule-note-text { font-size: 13px; }
+    .share-card .config-chip { min-height: 26px; padding: 0 9px; font-size: 12px; }
+    .share-card .config-sheet-title { font-size: 20px; }
+    .share-card .config-sheet-sub { font-size: 12.5px; line-height: 1.65; }
+    .share-card .config-sheet-notes, .share-card .config-sheet-source { font-size: 12px; }
+    .share-card .config-table th { padding: 12px 13px; font-size: 12.5px; }
+    .share-card .config-table td { padding: 12px 13px; font-size: 13.5px; line-height: 1.65; }
+    .share-card .config-part { font-size: 12px; }
+    .share-card .sale-note { font-size: 15px; line-height: 1.75; }
+    .share-card .sale-notes-badge { height: 29px; padding: 0 11px; font-size: 13px; }
+    .share-attach { gap: 12px; margin-top: 9px; padding: 12px 14px; border-radius: 11px; }
+    .share-attach .ico { width: 38px; height: 38px; border-radius: 8px; font-size: 10px; }
+    .share-attach .fn { font-size: 13.5px; }
+    .share-attach .fs { margin-top: 3px; font-size: 11.5px; }
+    .share-attach .act { gap: 7px; }
+    .share-attach .act .btn { height: 34px; padding: 0 12px; border-radius: 8px; font-size: 12px; }
+    .share-noatt { padding: 20px; font-size: 12.5px; }
+    .share-foot { margin-top: 22px; gap: 12px; font-size: 12px; }
+    .share-error b { font-size: 26px; }
+    .share-watermark { gap: 60px 32px; font-size: 13.5px; }
+    @media (max-width: 780px) {
+      .share-topin { height: 60px; padding: 0 14px; gap: 9px; }
+      .share-topin .brandmark { width: 30px; height: 30px; border-radius: 9px; font-size: 19px; }
+      .share-topin .bn { font-size: 19px; }
+      .share-tagline { display: none; }
+      .share-shell { padding: 14px 12px 38px; }
+      .share-card { padding: 18px 15px; border-radius: 15px; }
+      .share-wm-banner { gap: 4px 8px; margin-bottom: 14px; padding: 9px 10px; font-size: 11.5px; }
+      .share-wm-banner b { font-size: 11.5px; }
+      .share-wm-banner em { width: 100%; margin-left: 0; font-size: 10px; }
+      .share-kicker { gap: 10px; padding-bottom: 14px; }
+      .share-type { height: 28px; padding: 0 10px; font-size: 12.5px; }
+      .share-code { height: 27px; padding: 0 8px; font-size: 10.5px; }
+      .share-status { font-size: 12px; }
+      .share-tools .btn { height: 38px; padding: 0 13px; font-size: 12.5px; }
+      .share-title-line { margin-top: 16px; gap: 9px; }
+      .share-card h1 { font-size: 34px; line-height: 1.2; letter-spacing: -.6px; }
+      .share-qty { min-height: 29px; padding: 0 10px; font-size: 12.5px; }
+      .share-sub { margin-top: 6px; font-size: 12.5px; }
+      .share-tags { margin-top: 12px; gap: 6px; }
+      .share-tags .badge { height: 27px; padding: 0 9px; font-size: 12px; }
+      .share-tags .supply-chip { min-height: 27px; padding: 4px 9px; font-size: 12px; }
+      .share-tags .supply-chip .supply-cycle { max-width: none; font-size: 12px; }
+      .share-amounts .deal-label { font-size: 11.5px; }
+      .share-amounts .deal-money { font-size: 27px; }
+      .share-amounts .deal-sub { font-size: 10.5px; }
+      .share-amounts .deal-cell { padding: 13px 13px; }
+      .share-card .panel { padding: 15px 14px; }
+      .share-card .panel-title { margin-bottom: 13px; font-size: 16px; }
+      .share-card .panel-title .meta { font-size: 11px; }
+      .share-meta { gap: 11px 12px; }
+      .share-meta .k { font-size: 11px; }
+      .share-meta .v { font-size: 13.5px; }
+      .share-card .req { height: 28px; padding: 0 9px; font-size: 11.5px; }
+      .share-card .flowstep .name { font-size: 13.5px; }
+      .share-card .flowstep .dot { width: 26px; height: 26px; font-size: 10px; }
+      .share-card .flowstep { grid-template-columns: 26px minmax(0, 1fr); column-gap: 10px; padding: 7px 0; }
+      .share-card .flowstep:not(:last-child)::after { left: 12.5px; top: 34px; }
+      .share-card .config-sheet-title { font-size: 17px; }
+      .share-card .config-table td { padding: 8px 10px 7px; font-size: 12.5px; }
+      .share-card .config-table td::before { font-size: 10px; width: 68px; }
+      .share-card .config-table td { padding-left: 74px; }
+      .share-card .config-part { font-size: 12px; }
+      .share-attach { gap: 9px; padding: 10px 11px; border-radius: 10px; }
+      .share-attach .ico { width: 34px; height: 34px; font-size: 9px; }
+      .share-attach .fn { font-size: 12px; }
+      .share-attach .fs { font-size: 10.5px; }
+      .share-attach .act { flex-direction: column; }
+      .share-attach .act .btn { height: 30px; padding: 0 10px; font-size: 11px; }
+      .share-foot { margin-top: 16px; font-size: 11px; line-height: 1.6; }
+      .share-watermark { grid-template-columns: repeat(3, 1fr); gap: 46px 18px; font-size: 11.5px; }
+    }
+    /* v1.3.28: full futures cycle on its own line + attachment descriptions. */
+    .share-supply-cycle { display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap; width: fit-content; max-width: 100%; margin-top: 11px; padding: 9px 12px; border: 1px solid #e8c57b; border-left: 3px solid #d98b1c; border-radius: 9px; background: #fff8e9; color: #75490b; font-size: 13px; line-height: 1.65; }
+    .share-supply-cycle span { flex: none; font-weight: 750; white-space: nowrap; }
+    .share-supply-cycle b { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+    .share-attach .fmain { flex: 1; min-width: 0; }
+    .share-attach .fn { line-height: 1.45; overflow-wrap: anywhere; }
+    .share-attach .fdesc { margin-top: 5px; padding: 5px 8px; border: 1px solid #e1eadd; border-radius: 7px; background: #f4f8f1; color: #405b6f; font-size: 11.5px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .share-attach .fdesc span { display: inline-block; margin-right: 6px; padding: 0 5px; border-radius: 4px; background: #e3efd7; color: #4f6a34; font-size: 10px; font-weight: 700; line-height: 1.65; }
+    @media (max-width: 780px) {
+      .share-supply-cycle { margin-top: 10px; padding: 8px 10px; font-size: 12.5px; }
+      .share-attach .fdesc { padding: 5px 7px; font-size: 10.5px; }
+    }
+  </style>
+</head>
+<body>
+<header class="share-top"><div class="share-topin"><span class="brandmark">B</span><span class="bn">BidMart</span><span class="share-tagline">GPU 算力供需工作台</span><span class="bw"><b>对外分享页</b><br>GPU Computing Server-BidMart</span></div></header>
+<main class="share-shell" id="shareRoot"><div class="loading">正在加载分享内容…</div></main>
+<script src="/static/share.js?v=0.1.0"></script>
+</body>
+</html>
