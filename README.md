@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/readme/hero.png" alt="BidMart Community Edition — 把一条消息，做成一张有据可依的供需单" width="100%">
+  <img src="docs/assets/readme/demo.gif" alt="BidMart Community Edition 12 秒界面演示：供需盘、客户报价、公开 H5 与归档 PDF" width="100%">
 </p>
 
 # BidMart Community Edition
