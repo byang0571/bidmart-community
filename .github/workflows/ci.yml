@@ -1,0 +1,31 @@
+name: Community CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: app/requirements.txt
+      - name: Install backend dependencies
+        run: pip install -r requirements.txt
+      - name: Parser and quote-semantics tests
+        run: |
+          python test_parser.py
+          python test_commission_semantics.py
+          python test_schedule_cx.py
+          python test_supply_type.py
